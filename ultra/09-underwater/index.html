@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hadal Light</title>
+<meta name="claude:search" content="Hadal Light: a browser game made entirely in code with three.js. Swim, scan and craft your way down to a light below Plays with touch on a phone or keyboard and mouse on desktop.">
+<meta name="claude:search" content="Hadal Light is an underwater survival and exploration game in a deep ocean trench. You swim freely from a wrecked research sub, scan sea creatures, gather materials and craft suit upgrades that let you survive deeper water. Watch your oxygen and hull pressure as you descend through four zones toward a light blinking at the bottom.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#02060c">
+<link rel="stylesheet" href="./src/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app">
+  <div id="hud" class="hidden">
+    <div id="topLeft">
+      <div id="depthReadout"><span id="depthNum">0</span><span class="unit">m</span></div>
+      <div id="zoneName">Sunlit Shelf</div>
+      <div id="goal"></div>
+    </div>
+    <div id="gauges">
+      <div class="gauge" id="o2Gauge">
+        <svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" id="o2Arc" cx="32" cy="32" r="27"/></svg>
+        <div class="gLabel"><span class="gIcon">O<sub>2</sub></span><span id="o2Num">60</span></div>
+      </div>
+      <div class="gauge" id="hullGauge">
+        <svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" id="hullArc" cx="32" cy="32" r="27"/></svg>
+        <div class="gLabel"><span class="gIcon">HULL</span><span id="hullNum">100</span></div>
+      </div>
+    </div>
+    <div id="depthBar"><svg id="depthSvg" viewBox="0 0 24 300" preserveAspectRatio="none"></svg></div>
+    <div id="reticle"></div>
+    <div id="scanRing" class="hidden">
+      <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fill" id="scanArc" cx="40" cy="40" r="34"/></svg>
+      <div id="scanLabel"></div>
+    </div>
+    <div id="markers"></div>
+    <div id="toasts"></div>
+    <div id="pickups"></div>
+    <div id="warn" class="hidden"></div>
+    <div id="coach" class="hidden"></div>
+    <div id="buttons">
+      <button id="bCraft" class="btn"><span class="ic" data-icon="craft"></span><span class="bl">Craft</span><i class="badge hidden" id="craftBadge"></i></button>
+      <button id="bSonar" class="btn hidden"><span class="ic" data-icon="sonar"></span><span class="bl">Sonar</span></button>
+      <button id="bLamp" class="btn"><span class="ic" data-icon="lamp"></span><span class="bl">Lamp</span></button>
+      <button id="bFlare" class="btn hidden"><span class="ic" data-icon="flare"></span><span class="bl" id="flareCount">Flare</span></button>
+      <button id="bJet" class="btn hidden"><span class="ic" data-icon="jet"></span><span class="bl">Jet</span></button>
+      <button id="bScan" class="btn big"><span class="ic" data-icon="scan"></span><span class="bl">Scan</span></button>
+    </div>
+    <div id="swimPad" class="hidden"><div id="padDot"></div></div>
+    <div id="keysHint"></div>
+  </div>
+  <div id="vignette"></div>
+  <div id="hurt"></div>
+  <div id="craftPanel" class="hidden">
+    <div class="sheet">
+      <div class="sheetHead">
+        <div class="sheetTitle">Fabricator</div>
+        <div id="inv"></div>
+        <button id="bClose" class="btn small" aria-label="Close">&#x2715;</button>
+      </div>
+      <div id="recipes"></div>
+      <div id="speciesLog"></div>
+    </div>
+  </div>
+  <div id="title" class="screen">
+    <div class="titleWrap">
+      <div class="kicker">A descent in four depths</div>
+      <h1 id="logo"><span class="l1">HADAL</span><span class="l2">LIGHT</span></h1>
+      <p class="pitch">Your research sub lies wrecked on the shelf. Far below, something keeps blinking.</p>
+    </div>
+    <button id="bDive" class="cta">Dive</button>
+    <div class="titleFoot"><span id="ctrlHint"></span><span id="best"></span></div>
+  </div>
+  <div id="end" class="screen hidden">
+    <div class="endWrap">
+      <div class="kicker" id="endKicker"></div>
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <div id="endStats"></div>
+    </div>
+    <button id="bAgain" class="cta">Dive again</button>
+  </div>
+  <div id="loading" class="screen"><div class="loadText">Charting the trench<span id="loadDots"></span></div></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
