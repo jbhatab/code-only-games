@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cold Crucible</title>
+<meta name="claude:search" content="Cold Crucible: a browser game made entirely in code with three.js. Strip killer foundry machines apart before your suit melts down. Plays with touch on a phone or keyboard and mouse on desktop.">
+<meta name="claude:search" content="Cold Crucible is a fast first person arena shooter set in an abandoned orbital foundry whose machines want to melt you down. Slide, dash and double jump across a hall that rebuilds itself between waves, tear machines apart piece by piece with a rivet driver, a slag cannon and a charging coolant lance, then bring down the Foundry Heart. Mouse and keyboard on desktop; on phones one thumb moves, one looks, and the gun fires by itself when the reticle is on a machine.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1622">
+<link rel="stylesheet" href="src/ui/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" class="hidden">
+  <div id="vignette"></div>
+  <div id="reticle"><div class="rt-ring"></div><div class="rt-dot"></div><div class="rt-tick t"></div><div class="rt-tick b"></div><div class="rt-tick l"></div><div class="rt-tick r"></div><div id="rt-charge"></div><div id="hitmark"></div><div id="dmgdirs"></div></div>
+  <div id="arrows"></div>
+  <div id="top">
+    <div id="wavebox"><div id="wavelabel">WAVE 1</div><div id="wavecount"><span id="remain">0</span> MACHINES</div></div>
+    <div id="bossbar" class="hidden"><div id="bossname">THE FOUNDRY HEART</div><div class="bar"><div id="bossfill"></div><div id="bossvents"></div></div></div>
+  </div>
+  <div id="score"><div id="scoreval">0</div><div id="combo"></div></div>
+  <div id="banner" class="hidden"><div id="bannerT">WAVE 1</div><div id="bannerS">TICKS IN THE VENTS</div></div>
+  <div id="temp"><div id="templabel">SUIT TEMP</div><div class="tbar"><div id="tempfill"></div><div class="tmarks"></div></div><div id="tempval">0&deg;</div><div id="dashes"><i></i><i></i></div></div>
+  <div id="weapon"><div id="wname">RIVET DRIVER</div><div id="wammo"><span id="ammo">30</span><span id="reserve">/150</span></div><div class="hbar"><div id="heatfill"></div></div><div id="wstate"></div></div>
+  <div id="wstrip"><button class="ws" data-w="0"><b>1</b><span>RIVET</span></button><button class="ws" data-w="1"><b>2</b><span>CANNON</span></button><button class="ws" data-w="2"><b>3</b><span>LANCE</span></button></div>
+  <div id="pickupflash"></div>
+</div>
+<div id="touch" class="hidden">
+  <div id="tzoneL"></div>
+  <div id="tzoneR"></div>
+  <div id="stick"><div id="knob"></div></div>
+  <button class="tb" id="tbJump" aria-label="jump"><svg viewBox="0 0 40 40"><path d="M20 8 L31 21 H24 V32 H16 V21 H9 Z"/></svg><span>JUMP</span></button>
+  <button class="tb" id="tbDash" aria-label="dash"><svg viewBox="0 0 40 40"><path d="M7 14 H21 L17 9 H23 L31 20 L23 31 H17 L21 26 H7 Z"/></svg><span>DASH</span></button>
+  <button class="tb" id="tbSlide" aria-label="slide"><svg viewBox="0 0 40 40"><path d="M8 26 H32 V31 H8 Z M12 21 L26 12 L29 16 L15 25 Z"/></svg><span>SLIDE</span></button>
+  <button class="tb" id="tbFire" aria-label="fire"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="none" stroke-width="3"/><circle cx="20" cy="20" r="3"/></svg><span>FIRE</span></button>
+  <button class="tb small" id="tbReload" aria-label="reload"><svg viewBox="0 0 40 40"><path d="M20 9 A11 11 0 1 1 9 20 H14 A6 6 0 1 0 20 14 V19 L12 11.5 L20 4 Z"/></svg></button>
+  <button class="tb small" id="tbAuto" aria-label="auto fire">AUTO</button>
+</div>
+<div id="title">
+  <div id="logo"></div>
+  <div id="tagline">AN ORBITAL FOUNDRY. ITS MACHINES WANT YOU MELTED.</div>
+  <button id="startBtn"><span id="startLabel">DIVE IN</span></button>
+  <div id="howto"></div>
+  <div id="bestline"></div>
+</div>
+<div id="over" class="hidden">
+  <div id="overT">MELTDOWN</div>
+  <div id="overS"></div>
+  <div id="overStats"></div>
+  <div id="overScore"></div>
+  <button id="againBtn">DIVE AGAIN</button>
+</div>
+<div id="paused" class="hidden"><div>PAUSED</div><small>CLICK TO RESUME</small></div>
+<div id="loading"><div id="loadbar"><i></i></div><div id="loadtxt">FORGING THE FOUNDRY</div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
